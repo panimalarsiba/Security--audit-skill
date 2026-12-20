@@ -1,0 +1,24 @@
+advise: 57 units, 526 files. Threat model: skills/security-audit/THREAT-MODEL.md. Code can run offline: unknown.
+  Signals: 39 files with session/token/grant code; trust words 239; security dependencies: none found.
+  Routes: 72 in code, 0 in router or proxy configuration. Parser dependencies: none found.
+  Lenses: history 2 security-fix commits; stated invariants 8 (round 1 of the cross-unit pass checks them, with no extra agent).
+
+Warning: No sign of a container or VM was found (/.dockerenv, /run/.containerenv, a container cgroup, or the variables container, CI, SECURITY_AUDIT_CONTAINER). The audit reads code that may be hostile, with an agent that can run commands as the user. Tell the user that we recommend a disposable container or VM (containers/README.md in the security-audit-skill repository), and continue if they choose to. In an image that this check does not detect, set SECURITY_AUDIT_CONTAINER=1.
+
+Run, in this order:
+  1. unit review + second check (UNIT-REVIEW.md): 62 agents, about 1.1 h. Why: the default full audit: one reviewer for each unit.
+  2. cross-unit pass, round 1 (UNIT-REVIEW.md#cross-unit-pass): 4 agents, about 0.1 h; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: resolves the leads, open conditions, and inferred steps of the units.
+  3. cross-unit pass, round 2 with context (UNIT-REVIEW.md#cross-unit-pass): 4 agents, about 0.1 h; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: the code trusts claims or headers that another service sets.
+  4. lifecycle pass (UNIT-REVIEW.md#cross-unit-pass): 18 agents, about 0.3 h; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: 39 files store or check sessions, tokens, grants, or factors.
+  5. entry-point pass (UNIT-REVIEW.md#entry-point-pass): 17 agents (1 inventory agent for each 15 units, and 1 for each group with an outlier or a state change, up to 25), about 0.3 h; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: about 72 route or RPC registrations.
+  6. history lens (UNIT-REVIEW.md#history-lens): 1 agent; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: 2 commits of the history name a security fix: the same root cause can be in other places.
+  7. variant search (UNIT-REVIEW.md#variant-search): 10 agents, about 0.2 h; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: other places with the same root cause: at most 10 agents, 1 for each confirmed finding of severity medium or above and each unchecked high finding of the steps before, the most severe first.
+  8. chain step (UNIT-REVIEW.md#chain-step): 1 agent when the second checks found 2 or more primitives, else none; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: two weaknesses that are not exploitable alone can be one attack. Then the final report (unit-review/final-report.cjs).
+
+Warnings:
+  - The planner skips 1 large data files. A code template or a schema that drives authorization in that list is not reviewed: list them in plan.json and give them to a reviewer with --scope.
+
+Ask the user:
+  - May I start about 123 agent processes, 4 at a time, for about 2.3 hours at effort medium (high takes longer)? (DELEGATION.md)
+  - Which repositories issue the tokens, claims, or headers that this code trusts (for example the gateway or the auth service)? May the agents read them?
+  - Is this code high-stakes? A second unit pass (UNIT-REVIEW.md#second-unit-pass) reviews the third of the units that the first pass leaves most open again, about 19 more agents, and finds part of what one pass misses. A second full audit into another directory, merged with `final-report.cjs --also` (UNIT-REVIEW.md#repeated-runs), repeats every step at the cost of a full audit.

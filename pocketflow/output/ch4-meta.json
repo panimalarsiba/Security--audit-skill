@@ -1,0 +1,47 @@
+{
+  "packet_version": 1,
+  "review": true,
+  "base": {
+    "ref": "HEAD~1",
+    "sha": "b7a1502f4f6c048357b65504a58d3eb54d7f4d58"
+  },
+  "merge_base": "b7a1502f4f6c048357b65504a58d3eb54d7f4d58",
+  "head": {
+    "ref": "HEAD",
+    "sha": "6fed76d6d935a16e0b7cd1c33f260ac8bebcc519"
+  },
+  "threat_model": {
+    "path": null,
+    "source": "none",
+    "sha256": null,
+    "changed_in_diff": false,
+    "structured": false
+  },
+  "files": [
+    {
+      "path": "src/auth.js",
+      "status": "modified",
+      "role": "review",
+      "added": 1,
+      "deleted": 1,
+      "included": "full",
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "missing_files": 0,
+    "missing_lines": 0
+  },
+  "surfaces": [],
+  "warnings": [],
+  "budget": 10,
+  "companions": [],
+  "frameworks": [],
+  "packet_bytes": 27124
+}

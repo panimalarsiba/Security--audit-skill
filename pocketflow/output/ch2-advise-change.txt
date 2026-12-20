@@ -1,0 +1,13 @@
+advise: 57 units, 526 files. Threat model: skills/security-audit/THREAT-MODEL.md. Code can run offline: unknown.
+  Signals: 39 files with session/token/grant code; trust words 239; security dependencies: none found.
+
+Warning: No sign of a container or VM was found (/.dockerenv, /run/.containerenv, a container cgroup, or the variables container, CI, SECURITY_AUDIT_CONTAINER). The audit reads code that may be hostile, with an agent that can run commands as the user. Tell the user that we recommend a disposable container or VM (containers/README.md in the security-audit-skill repository), and continue if they choose to. In an image that this check does not detect, set SECURITY_AUDIT_CONTAINER=1.
+
+Run, in this order:
+  1. diff review (DIFF-REVIEW.md): 1 agent. Why: the request is one change.
+
+Warnings:
+  - The planner skips 1 large data files. A code template or a schema that drives authorization in that list is not reviewed: list them in plan.json and give them to a reviewer with --scope.
+
+Ask the user:
+  - May I start about 1 agent processes, 4 at a time, for about 0.2 hours at effort medium (high takes longer)? (DELEGATION.md)

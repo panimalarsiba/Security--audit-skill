@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "skill_version": "095116d14429",
+ "commit": "6fed76d6d935a16e0b7cd1c33f260ac8bebcc519",
+ "scope": [],
+ "scope_source": "option",
+ "file_source": "git",
+ "symlinks": {
+  "accepted": false,
+  "skipped": false,
+  "links": []
+ },
+ "threat_model": null,
+ "limits": {
+  "max_files": 12,
+  "max_bytes": 96000,
+  "budget": 12
+ },
+ "baseline": null,
+ "units": [
+  {
+   "id": "u001",
+   "files": [
+    "src/app.js",
+    "src/auth.js"
+   ],
+   "bytes": 230,
+   "lines": 6,
+   "packet": "packets/u001.md",
+   "companions": [],
+   "frameworks": [
+    {
+     "framework": "Express",
+     "files": [
+      "src/app.js"
+     ],
+     "defaults": 6
+    }
+   ]
+  }
+ ],
+ "files": {
+  "src/app.js": {
+   "blob": "16752be7747bf112373e1edcc87305dcfd9ad5ae",
+   "bytes": 155,
+   "lines": 4,
+   "kind": "code",
+   "unit": "u001"
+  },
+  "src/auth.js": {
+   "blob": "7f57e0320a440d4a738701f82b3c07e834b5892e",
+   "bytes": 75,
+   "lines": 2,
+   "kind": "code",
+   "unit": "u001"
+  }
+ },
+ "skipped": {
+  "doc": {
+   "count": 1,
+   "files": [
+    "README.md"
+   ]
+  }
+ },
+ "packets": 1
+}

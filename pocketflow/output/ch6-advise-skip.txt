@@ -1,0 +1,18 @@
+advise: 1 units, 1 files. Threat model: no. Code can run offline: unknown.
+  Signals: 0 files with session/token/grant code; trust words 0; security dependencies: none found.
+  Routes: 0 in code, 0 in router or proxy configuration. Parser dependencies: none found.
+  Lenses: history none (no history (one commit)); stated invariants 0 (round 1 of the cross-unit pass checks them, with no extra agent).
+
+Warning: No sign of a container or VM was found (/.dockerenv, /run/.containerenv, a container cgroup, or the variables container, CI, SECURITY_AUDIT_CONTAINER). The audit reads code that may be hostile, with an agent that can run commands as the user. Tell the user that we recommend a disposable container or VM (containers/README.md in the security-audit-skill repository), and continue if they choose to. In an image that this check does not detect, set SECURITY_AUDIT_CONTAINER=1.
+
+Run, in this order:
+  The user chose not to follow the 1 symbolic links: give --skip-symlinks to unit-review/plan-units.cjs, deps/scan-deps.cjs, and diff-review/build-packet.cjs in these steps. The later scripts read the decision from plan.json.
+  1. unit review + second check (UNIT-REVIEW.md): 2 agents. Why: the default full audit: one reviewer for each unit.
+  2. cross-unit pass, round 1 (UNIT-REVIEW.md#cross-unit-pass): 1 agent; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: resolves the leads, open conditions, and inferred steps of the units.
+  3. variant search (UNIT-REVIEW.md#variant-search): 1 agent; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: other places with the same root cause: at most 10 agents, 1 for each confirmed finding of severity medium or above and each unchecked high finding of the steps before, the most severe first.
+  4. chain step (UNIT-REVIEW.md#chain-step): 1 agent when the second checks found 2 or more primitives, else none; then the second check of its new findings: 1 agent for each 10, none without a new finding (1 counted). Why: two weaknesses that are not exploitable alone can be one attack. Then the final report (unit-review/final-report.cjs).
+
+Ask the user:
+  - May I start about 7 agent processes, 4 at a time, for about 0.3 hours at effort medium (high takes longer)? (DELEGATION.md)
+  - Is this code high-stakes? A second unit pass (UNIT-REVIEW.md#second-unit-pass) reviews the third of the units that the first pass leaves most open again, about 1 more agents, and finds part of what one pass misses. A second full audit into another directory, merged with `final-report.cjs --also` (UNIT-REVIEW.md#repeated-runs), repeats every step at the cost of a full audit.
+  - The repository has no threat model file. Do you want a first draft (THREAT-MODEL.md) before the audit? Without it, each reviewer assumes the attacker.
